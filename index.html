@@ -1,1 +1,251 @@
-Hello World
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Ade-hale — 个人主页</title>
+    <style>
+      :root{
+        --bg:#faf8f5;
+        --surface:#ffffff;
+        --text:#1c1917;
+        --muted:#57534e;
+        --line:#e7e0d6;
+        --accent:#9a3412;
+        --accent-hover:#7c2d12;
+      }
+      @media (prefers-color-scheme: dark){
+        :root{
+          --bg:#121110;
+          --surface:#1c1a17;
+          --text:#f5f0e8;
+          --muted:#a8a29e;
+          --line:#292524;
+          --accent:#fdba74;
+          --accent-hover:#fed7aa;
+        }
+      }
+      *{box-sizing:border-box}
+      html{scroll-behavior:smooth}
+      body{
+        margin:0;
+        background:var(--bg);
+        color:var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans SC", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+        line-height:1.65;
+        -webkit-font-smoothing:antialiased;
+      }
+      a{color:var(--accent);text-decoration:none}
+      a:hover{color:var(--accent-hover);text-decoration:underline;text-underline-offset:3px}
+      .wrap{max-width:720px;margin:0 auto;padding:40px 24px 56px}
+      @media (max-width:560px){.wrap{padding:28px 20px 44px}}
+
+      /* Header */
+      .topbar{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-bottom:48px}
+      .draft-tag{
+        display:inline-flex;align-items:center;gap:6px;
+        font-size:12px;letter-spacing:.06em;font-weight:600;
+        border:1px solid var(--line);background:var(--surface);
+        padding:6px 10px;border-radius:999px;color:var(--muted);
+      }
+      .draft-dot{width:7px;height:7px;border-radius:50%;background:var(--accent);display:inline-block}
+      .lang-toggle{
+        display:flex;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;
+      }
+      .lang-toggle button{
+        appearance:none;border:0;background:transparent;cursor:pointer;
+        font:inherit;font-size:13px;font-weight:600;line-height:1;
+        padding:9px 14px;min-height:36px;min-width:52px;border-radius:999px;color:var(--muted);
+      }
+      .lang-toggle button[aria-pressed="true"]{background:var(--text);color:var(--bg)}
+      .lang-toggle button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+      h1{font-size:42px;line-height:1.05;letter-spacing:-.03em;margin:0;font-weight:700}
+      @media (max-width:560px){h1{font-size:34px}}
+      .motto{font-size:20px;line-height:1.4;margin:14px 0 0;font-weight:500;letter-spacing:-.01em}
+      .meta{margin-top:18px;color:var(--muted);font-size:15px;display:flex;flex-wrap:wrap;gap:8px 18px}
+      .meta span{display:inline-flex;align-items:center;gap:7px}
+      .focus{margin-top:20px;font-size:16px;color:var(--text);max-width:56ch}
+      .focus-label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700;display:block;margin-bottom:4px}
+
+      .links-row{
+        margin-top:28px;padding-top:20px;border-top:1px solid var(--line);
+        display:flex;flex-wrap:wrap;gap:10px 22px;font-size:15px;
+      }
+      .links-row a{font-weight:600;display:inline-flex;align-items:center;min-height:36px}
+
+      /* Sections */
+      section{margin-top:52px}
+      h2{font-size:22px;line-height:1.2;letter-spacing:-.02em;margin:0 0 6px;font-weight:700}
+      .section-intro{color:var(--muted);font-size:15px;margin:0 0 8px}
+      h3{
+        font-size:13px;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);
+        margin:28px 0 12px;font-weight:700;
+      }
+      h3:first-of-type{margin-top:20px}
+      ul.items{list-style:none;margin:0;padding:0;display:grid;gap:0}
+      ul.items li{padding:16px 0;border-top:1px solid var(--line)}
+      ul.items li:first-child{border-top:0;padding-top:6px}
+      .item-head{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 10px}
+      .repo{font-weight:700;font-size:15px}
+      .pr-link{font-weight:700;font-size:15px;white-space:nowrap}
+      .item-title{margin:4px 0 0;font-size:15px;color:var(--text)}
+      .item-desc{margin:4px 0 0;font-size:15px;color:var(--muted)}
+      .item-meta{margin:6px 0 0;font-size:13.5px;color:var(--muted)}
+
+      .project-name{font-weight:700;font-size:16px}
+      .project-name a{color:var(--text)}
+      .project-name a:hover{color:var(--accent)}
+
+      .contact-box{
+        background:var(--surface);border:1px solid var(--line);border-radius:12px;
+        padding:20px 22px;margin-top:16px;
+      }
+      .contact-box p{margin:0;font-size:16px}
+
+      footer{
+        margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+        color:var(--muted);font-size:13.5px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <div class="topbar">
+        <div class="lang-toggle" role="group" aria-label="Language">
+          <button type="button" id="btn-zh" aria-pressed="true" onclick="setLang('zh')">中文</button>
+          <button type="button" id="btn-en" aria-pressed="false" onclick="setLang('en')">EN</button>
+        </div>
+      </div>
+
+      <header>
+        <h1>Ade-hale</h1>
+        <p class="motto" data-zh="先复现，再修复，用证据说话。" data-en="Reproduce first, fix with evidence.">先复现，再修复，用证据说话。</p>
+        <div class="meta">
+          <span data-zh="中国" data-en="China">中国</span>
+          <span aria-hidden="true">·</span>
+          <span>Java · Python · Go · TypeScript · JavaScript</span>
+        </div>
+        <p class="focus">
+          <span class="focus-label" data-zh="关注方向" data-en="Focus">关注方向</span>
+          <span data-zh="AI 助手生态、消息平台集成、Agent 工具链。" data-en="AI assistant ecosystem, messaging platform integration, agent tooling.">AI 助手生态、消息平台集成、Agent 工具链。</span>
+        </p>
+        <nav class="links-row" aria-label="Links">
+          <a href="https://github.com/Ade-hale" target="_blank" rel="noopener">GitHub ↗</a>
+          <a href="https://github.com/pulls?q=is%3Apr+author%3AAde-hale" target="_blank" rel="noopener" data-zh="全部 PR ↗" data-en="All PRs ↗">全部 PR ↗</a>
+          <a href="https://github.com/issues?q=is%3Aissue+author%3AAde-hale" target="_blank" rel="noopener" data-zh="全部 Issue ↗" data-en="All issues ↗">全部 Issue ↗</a>
+        </nav>
+      </header>
+
+      <section aria-labelledby="oss-heading">
+        <h2 id="oss-heading" data-zh="开源贡献" data-en="Open source">开源贡献</h2>
+        <p class="section-intro" data-zh="只列已核实的合并、评审中与报告记录。" data-en="Merged, in-review, and reported work — verified only.">只列已核实的合并、评审中与报告记录。</p>
+
+        <h3 data-zh="已合并" data-en="Merged">已合并</h3>
+        <ul class="items">
+          <li>
+            <div class="item-head">
+              <span class="repo">openclaw/openclaw</span>
+              <a class="pr-link" href="https://github.com/openclaw/openclaw/pull/217731" target="_blank" rel="noopener">PR #217731 ↗</a>
+            </div>
+            <p class="item-title">“fix(knowledge): skip complete empty histories in Learn from conversations”</p>
+            <p class="item-desc" data-zh="Learn 遇到完整空历史时跳过该源，不再合成 checkpoint 或导致 run 失败。" data-en="Skip complete empty histories in Learn instead of synthesizing a checkpoint or failing the run.">Learn 遇到完整空历史时跳过该源，不再合成 checkpoint 或导致 run 失败。</p>
+            <p class="item-meta" data-zh="修复 issue #217582 · 2026-12-11 合并" data-en="Fixes issue #217582 · Merged 2026-12-11">修复 issue #217582 · 2026-12-11 合并</p>
+          </li>
+          <li>
+            <div class="item-head">
+              <span class="repo">spring-projects/spring-ai</span>
+              <a class="pr-link" href="https://github.com/spring-projects/spring-ai/pull/7513" target="_blank" rel="noopener">PR #7513 ↗</a>
+            </div>
+            <p class="item-title">“Preserve the session context when a stream completes with no chunks”</p>
+            <p class="item-meta" data-zh="修复 issue #7510 · 2026-12-02 合并 · 里程碑 2.1.1" data-en="Fixes issue #7510 · Merged 2026-12-02 · Milestone 2.1.1">修复 issue #7510 · 2026-12-02 合并 · 里程碑 2.1.1</p>
+          </li>
+        </ul>
+
+        <h3 data-zh="评审中" data-en="In review">评审中</h3>
+        <ul class="items">
+          <li>
+            <div class="item-head">
+              <span class="repo">openclaw/openclaw</span>
+              <a class="pr-link" href="https://github.com/openclaw/openclaw/pull/205415" target="_blank" rel="noopener">PR #205415 ↗</a>
+            </div>
+            <p class="item-desc" data-zh="修复飞书频道在发送媒体时丢失显式 / 位置文件名的问题（issue #205246）。" data-en="Fix Feishu channel dropping explicit / positional filenames for media (issue #205246).">修复飞书频道在发送媒体时丢失显式 / 位置文件名的问题（issue #205246）。</p>
+          </li>
+          <li>
+            <div class="item-head">
+              <span class="repo">openclaw/openclaw</span>
+              <a class="pr-link" href="https://github.com/openclaw/openclaw/pull/206542" target="_blank" rel="noopener">PR #206542 ↗</a>
+            </div>
+            <p class="item-desc" data-zh="让带 label 的 browser open 显式报错，而不是静默丢弃 label（issue #206428）。" data-en="Browser open with a label should fail explicitly instead of silently dropping the label (issue #206428).">让带 label 的 browser open 显式报错，而不是静默丢弃 label（issue #206428）。</p>
+          </li>
+          <li>
+            <div class="item-head">
+              <span class="repo">liquibase/liquibase</span>
+              <a class="pr-link" href="https://github.com/liquibase/liquibase/pull/8101" target="_blank" rel="noopener">PR #8101 ↗</a>
+            </div>
+            <p class="item-desc" data-zh="让 releaseLock 的异常向外传播，而不是被吞掉（issue #8008）。" data-en="Propagate releaseLock exceptions instead of swallowing them (issue #8008).">让 releaseLock 的异常向外传播，而不是被吞掉（issue #8008）。</p>
+          </li>
+          <li>
+            <div class="item-head">
+              <span class="repo">brettwooldridge/HikariCP</span>
+              <a class="pr-link" href="https://github.com/brettwooldridge/HikariCP/pull/2445" target="_blank" rel="noopener">PR #2445 ↗</a>
+            </div>
+            <p class="item-desc" data-zh="为 ProxyConnection.close 加并发守卫，防止并发 double-close 把同一连接归还两次（issue #2441）。" data-en="Guard ProxyConnection.close against concurrent double-close returning a connection twice (issue #2441).">为 ProxyConnection.close 加并发守卫，防止并发 double-close 把同一连接归还两次（issue #2441）。</p>
+          </li>
+        </ul>
+
+        <h3 data-zh="报告的问题" data-en="Reported">报告的问题</h3>
+        <ul class="items">
+          <li>
+            <div class="item-head">
+              <span class="repo">alibaba/fastjson2</span>
+              <a class="pr-link" href="https://github.com/alibaba/fastjson2/issues/7981" target="_blank" rel="noopener">Issue #7981 ↗</a>
+            </div>
+            <p class="item-desc" data-zh="JSONB record 的集合组件使用非 ArrayList 实现时，自 2.0.57 起读取失败。" data-en="JSONB record with a non-ArrayList collection component fails to read since 2.0.57.">JSONB record 的集合组件使用非 ArrayList 实现时，自 2.0.57 起读取失败。</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="projects-heading">
+        <h2 id="projects-heading" data-zh="我的项目" data-en="Projects">我的项目</h2>
+        <ul class="items">
+          <li>
+            <div class="project-name"><a href="https://github.com/Ade-hale/dsh-skill-conflicts" target="_blank" rel="noopener">dsh-skill-conflicts ↗</a></div>
+            <p class="item-desc" data-zh="按能力对已安装的技能分组，并标记功能重叠的技能。DeepSeek Harness 工具。" data-en="Groups installed skills by capability and flags overlapping ones. A DeepSeek Harness tool.">按能力对已安装的技能分组，并标记功能重叠的技能。DeepSeek Harness 工具。</p>
+          </li>
+          <li>
+            <div class="project-name"><a href="https://github.com/Ade-hale/dsh-session-eraser" target="_blank" rel="noopener">dsh-session-eraser ↗</a></div>
+            <p class="item-desc" data-zh="为 DeepSeek Harness 补上缺失的删除会话操作：将会话目录移至回收文件夹，误删后可以恢复。" data-en="Adds the missing delete-session action to DeepSeek Harness, moving the session directory to a recycle folder so a misclick can be recovered.">为 DeepSeek Harness 补上缺失的删除会话操作：将会话目录移至回收文件夹，误删后可以恢复。</p>
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="contact-heading">
+        <h2 id="contact-heading" data-zh="联系" data-en="Contact">联系</h2>
+        <div class="contact-box">
+          <p data-zh="在任意仓库开 issue 或 discussion 即可。" data-en="Open an issue or discussion on any repo to reach me.">在任意仓库开 issue 或 discussion 即可。</p>
+        </div>
+      </section>
+
+      <footer>
+        <span>内容只写核实过的事实 · Content lists only verified facts.</span>
+        <span>Ade-hale</span>
+      </footer>
+    </div>
+
+    <script>
+      function setLang(lang){
+        document.documentElement.lang = lang === 'zh' ? 'zh-CN' : 'en';
+        document.getElementById('btn-zh').setAttribute('aria-pressed', lang === 'zh' ? 'true' : 'false');
+        document.getElementById('btn-en').setAttribute('aria-pressed', lang === 'en' ? 'true' : 'false');
+        document.querySelectorAll('[data-zh]').forEach(function(el){
+          var v = el.getAttribute('data-' + lang);
+          if(v) el.textContent = v;
+        });
+        document.title = lang === 'zh' ? 'Ade-hale — 个人主页' : 'Ade-hale — Personal homepage';
+      }
+    </script>
+  </body>
+</html>
